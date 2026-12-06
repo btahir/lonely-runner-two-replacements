@@ -2,7 +2,7 @@
 
 # Which two speed changes keep a Lonely Runner instance tight?
 
-[Read the paper (PDF)](paper/two-replacements.pdf) · [Browse the proof](two-replacements.md) · [LaTeX source](paper/two-replacements.tex) · [Replay the calculation](#replay-the-calculation)
+[Read the paper (PDF)](paper/two-replacements.pdf) · [Browse the proof](two-replacements.md) · [LaTeX source](paper/two-replacements.tex) · [Lean proofs](formal/) · [Replay the calculation](#replay-the-calculation)
 
 Start a stationary observer and seven runners together on a circular track. Give the runners speeds 1 through 7, then replace speeds 2 and 3 with 11 and 13. At time $t=1/8$, the closest runners are exactly one eighth of a lap from the observer. At every other time, at least one runner is within that distance. Which other pairs of speed changes preserve this kind of equality?
 
@@ -29,6 +29,12 @@ For $r\mapsto mr$, the test requires $\gcd(r,b)>1$ for every integer $b$ in $n-r
 ![Nearest distance for speeds 1, 4, 5, 6, 7, 11, 13 across the first half-lap. Its highest point is 1/8.](assets/eight-runner-envelope.png)
 
 The graph follows the closest runner over a half-lap. Reflection supplies the other half. In the cover diagram, the rings separate runners for readability. Only their angles represent positions on the track.
+
+## What Lean verifies
+
+Lean proves the full lower-half classification. For every $n\ge5$, if either deletion is below $n/2$, the two exceptional rows in the table are the only configurations with loneliness at most $1/n$. This covers arbitrary inserted speeds and every real time on the track. Lean also proves the full classification through $n=25$, sufficiency of the Goddyn–Wong family for every $n$, and the distinct-multiple matching for upper-half deletions above 25.
+
+The unrestricted necessity of the two upper-half gcd tests remains partially formalized. The proof guide identifies the checked endpoint and arithmetic results, the remaining steps in Part II, and the commands for independent verification. [Lean proof guide](formal/README.md) · [Main lower-half theorem](formal/LonelyRunner/Results.lean)
 
 ## Replay the calculation
 
